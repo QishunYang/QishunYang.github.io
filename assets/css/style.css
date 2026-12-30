@@ -2,7 +2,7 @@
    Qishun Yang - academic homepage
    Layout and typography follow caihanlin.com (a Minimal-Mistakes derivative):
    serif text, 92%-wide grid, 14% author card on the left, 53% text column,
-   thin rules between sections, full-width black footer.
+   thin rules between sections.
    Colour accents and weight emphasis are the additions: colour-coded venue
    labels, blue body links, bold self-author.
    ========================================================================== */
@@ -18,8 +18,11 @@
   --link-hover: #0f2f4a;
   --accent:     #12395c;
   --oral:       #a81550;
+  --oral-bg:    #fbeaf1;
   --accepted:   #a65c00;
+  --accepted-bg:#fff4e4;
   --findings:   #0f6b62;
+  --findings-bg:#e8f5ef;
   --current:    #a8322d;
   --serif: 'LXGW WenKai', Georgia, 'Songti SC', 'STSong', 'SimSun', serif;
 }
@@ -289,17 +292,17 @@ hr {
   line-height: 1.55;
 }
 
-/* Small text-only labels: oral/spotlight, regular acceptance, all other venues. */
+/* Small, closely fitted labels: oral/spotlight, acceptance, all other venues. */
 .venue {
   display: inline-block;
   margin-right: 0.55em;
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
+  padding: 0 0.16em;
+  border-radius: 2px;
+  background: var(--findings-bg);
   color: var(--findings);
   font-size: 0.7em;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.15;
   vertical-align: 0.1em;
   white-space: nowrap;
 }
@@ -323,35 +326,10 @@ hr {
 .news-list .venue--review,
 .news-list .venue--other { color: var(--findings); }
 
-/* ------------------------------ footer ----------------------------------- */
-.footer-wrap {
-  width: 100%;
-  clear: both;
-  margin-top: 3em;
-  padding: 2em 0 3em;
-  background-color: #000;
-}
+.venue.venue--oral,
+.venue.venue--spotlight { background: var(--oral-bg); }
 
-.footer-wrap footer {
-  display: block;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 1.5em;
-  text-align: center;
-}
-
-.footer-wrap h6 {
-  color: #bfbfbf;
-  font-size: 0.85rem;
-  font-weight: 400;
-  line-height: 1.8;
-  margin: 0;
-  letter-spacing: 0.01em;
-}
-
-.footer-wrap a,
-.footer-wrap a:visited { color: #bfbfbf; border-bottom: 0 solid transparent; }
-.footer-wrap a:hover { color: #fff; text-decoration: none; }
+.venue.venue--accepted { background: var(--accepted-bg); }
 
 /* ------------------------------ mobile ----------------------------------- */
 @media only screen and (max-width: 37.4em) {
@@ -393,8 +371,7 @@ hr {
 /* ------------------------------ print ------------------------------------ */
 @media print {
   .navigation-wrapper,
-  .article-author-top,
-  .footer-wrap { display: none !important; }
+  .article-author-top { display: none !important; }
 
   #main { display: block; width: 100%; }
   .article-wrap { width: 100%; }
@@ -403,15 +380,6 @@ hr {
   .pub { page-break-inside: avoid; }
 }
 
-/* keep the black footer at the bottom of the viewport on short pages */
-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-.page-wrapper { flex: 1 0 auto; }
-.footer-wrap { flex-shrink: 0; }
 /* news: one line per item, [MM/YYYY] prefix in red */
 .news-list {
   list-style: none;
