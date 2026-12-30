@@ -241,8 +241,6 @@ hr {
 .hl { font-weight: 700; color: var(--oral); }
 
 /* ------------------------------ publications ----------------------------- */
-.publication-heading { font-size: 1.6rem; }
-
 .publication-list {
   margin: 1em 0 0;
   padding-left: 1.2em;
@@ -259,7 +257,7 @@ hr {
 .pub-title {
   margin: 0 0 0.25em;
   font-weight: 700;
-  font-size: 0.86rem;
+  font-size: 1.02rem;
   line-height: 1.5;
   text-indent: 0;
   overflow-wrap: break-word;
@@ -278,7 +276,7 @@ hr {
 
 .pub-authors {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.93rem;
   color: #454545;
   line-height: 1.55;
   text-indent: 0;
@@ -288,7 +286,7 @@ hr {
 
 .pub-venue-full {
   margin: 0.1em 0 0;
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   color: var(--muted);
   font-style: normal;
   line-height: 1.55;
@@ -300,7 +298,7 @@ hr {
   margin-right: 0.35em;
   padding: 0.04em 0.6em;
   border-radius: 0.3em;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.7;
   vertical-align: 0.1em;
