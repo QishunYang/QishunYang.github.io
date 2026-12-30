@@ -241,6 +241,8 @@ hr {
 .hl { font-weight: 700; color: var(--oral); }
 
 /* ------------------------------ publications ----------------------------- */
+.publication-heading { font-size: 1.6rem; }
+
 .publication-list {
   margin: 1em 0 0;
   padding-left: 1.2em;
@@ -248,7 +250,7 @@ hr {
 
 .publication-list > .pub {
   list-style-type: disc;
-  margin: 0 0 1.6em;
+  margin: 0 0 1.3em;
   padding-left: 0.15em;
 }
 
@@ -257,18 +259,18 @@ hr {
 .pub-title {
   margin: 0 0 0.25em;
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: 0.86rem;
   line-height: 1.5;
   text-indent: 0;
   overflow-wrap: break-word;
 }
 
-.pub-title a {
+.publication-list .pub-title a {
   color: var(--ink-strong);
   text-decoration: none;
 }
 
-.pub-title a:hover {
+.publication-list .pub-title a:hover {
   color: var(--accent);
   text-decoration: none;
   border-bottom: 1px solid #b9cfe4;
@@ -276,7 +278,7 @@ hr {
 
 .pub-authors {
   margin: 0;
-  font-size: 0.93rem;
+  font-size: 0.8rem;
   color: #454545;
   line-height: 1.55;
   text-indent: 0;
@@ -284,13 +286,21 @@ hr {
 
 .pub-authors strong { color: var(--ink-strong); }
 
+.pub-venue-full {
+  margin: 0.1em 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-style: normal;
+  line-height: 1.55;
+}
+
 /* Compact venue badges precede the title, as on Meng Ding's publications page. */
 .venue {
   display: inline-block;
   margin-right: 0.35em;
   padding: 0.04em 0.6em;
   border-radius: 0.3em;
-  font-size: 0.75rem;
+  font-size: 0.69rem;
   font-weight: 700;
   line-height: 1.7;
   vertical-align: 0.1em;
