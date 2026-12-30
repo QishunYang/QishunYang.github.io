@@ -284,6 +284,14 @@ hr {
 
 .pub-authors strong { color: var(--ink-strong); }
 
+/* Slightly thicken only paper titles and the highlighted self-author. */
+.publication-list .pub-title a,
+.publication-list .pub-authors strong {
+  color: #111;
+  font-weight: 700;
+  -webkit-text-stroke: 0.2px currentColor;
+}
+
 .pub-venue-full {
   margin: 0.1em 0 0;
   font-size: inherit;
