@@ -18,8 +18,11 @@
   --link-hover: #0f2f4a;
   --accent:     #12395c;
   --oral:       #8a4b08;
+  --oral-bg:    #fbf0df;
   --findings:   #0f6b62;
+  --findings-bg:#e8f5ef;
   --review:     #5a6673;
+  --review-bg:  #eef1f5;
   --current:    #a8322d;
   --serif: 'LXGW WenKai', Georgia, 'Songti SC', 'STSong', 'SimSun', serif;
 }
@@ -48,8 +51,6 @@ body {
 *,
 *::before,
 *::after { box-sizing: border-box; }
-
-img { border: 0; max-width: 100%; height: auto; display: block; }
 
 ::selection { background: #dfe9f3; }
 
@@ -173,17 +174,6 @@ hr {
 .article-author-top { grid-column: 2; }
 #main article       { grid-column: 4; }
 
-/* author card */
-.article-author-top img.bio-photo {
-  max-width: 100px;
-  max-height: 100px;
-  width: auto;
-  height: auto;
-  display: block;
-  border-radius: 0;
-  margin-bottom: 1.2em;
-}
-
 .article-author-top p {
   font-size: 80%;
   font-style: italic;
@@ -251,52 +241,26 @@ hr {
 .hl { font-weight: 700; color: var(--oral); }
 
 /* ------------------------------ publications ----------------------------- */
-.section-note {
-  font-size: 0.85rem;
-  color: var(--muted-soft);
-  text-indent: 0;
-  margin-bottom: 1.4em;
+.publication-list {
+  margin: 1em 0 0;
+  padding-left: 1.2em;
 }
 
-.pub {
-  display: grid;
-  grid-template-columns: 32% minmax(0, 1fr);
-  column-gap: 1.1em;
-  align-items: start;
-  margin: 0 0 2.1em;
+.publication-list > .pub {
+  list-style-type: disc;
+  margin: 0 0 1.6em;
+  padding-left: 0.15em;
 }
 
 .pub:last-child { margin-bottom: 0; }
 
-/* thumbnail floats, the way img.floatpic does on the reference site */
-.pub-thumb {
-  grid-column: 1;
-  grid-row: 1 / span 4;
-  width: 100%;
-  border: 1px solid var(--rule);
-  background: #f4f4f4;
-  transition: border-color .2s;
-}
-
-.pub-title,
-.pub-authors,
-.pub-venue,
-.pub-note { grid-column: 2; }
-
-.pub-thumb img {
-  width: 100%;
-  height: auto;
-  background: #fff;
-}
-
-.pub-thumb:hover { border-color: #9bb4cc; }
-
 .pub-title {
-  margin: 0 0 0.3em;
+  margin: 0 0 0.25em;
   font-weight: 700;
   font-size: 1.02rem;
-  line-height: 1.4;
+  line-height: 1.5;
   text-indent: 0;
+  overflow-wrap: break-word;
 }
 
 .pub-title a {
@@ -311,48 +275,31 @@ hr {
 }
 
 .pub-authors {
-  margin: 0 0 0.3em;
+  margin: 0;
   font-size: 0.93rem;
   color: #454545;
+  line-height: 1.55;
   text-indent: 0;
 }
 
 .pub-authors strong { color: var(--ink-strong); }
 
-.pub-venue {
-  margin: 0 0 0.55em;
-  font-size: 0.9rem;
-  text-indent: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.9em;
+/* Compact venue badges precede the title, as on Meng Ding's publications page. */
+.venue {
+  display: inline-block;
+  margin-right: 0.35em;
+  padding: 0.04em 0.6em;
+  border-radius: 0.3em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.7;
+  vertical-align: 0.1em;
+  white-space: nowrap;
 }
 
-.pub-links a {
-  font-size: 0.85rem;
-  color: var(--link);
-  border-bottom: 1px solid #c3d6e6;
-}
-
-.pub-links a:hover {
-  border-bottom-color: var(--link-hover);
-  text-decoration: none;
-}
-
-.pub-note {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--muted);
-  line-height: 1.6;
-  text-indent: 0;
-}
-
-/* venue colour coding */
-.venue { font-weight: 700; white-space: nowrap; }
-.venue--oral     { color: var(--oral); }
-.venue--findings { color: var(--findings); }
-.venue--review   { color: var(--review); }
+.venue--oral     { color: var(--oral); background: var(--oral-bg); }
+.venue--findings { color: var(--findings); background: var(--findings-bg); }
+.venue--review   { color: var(--review); background: var(--review-bg); }
 
 /* ------------------------------ footer ----------------------------------- */
 .footer-wrap {
@@ -403,18 +350,11 @@ hr {
   }
 
   .article-author-top {
-    display: grid;
-    grid-template-columns: 72px minmax(0, 1fr);
-    column-gap: 1em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 1em;
     text-align: left;
     margin-bottom: 2em;
-  }
-
-  .article-author-top img.bio-photo {
-    grid-row: span 4;
-    max-width: 72px;
-    max-height: 72px;
-    margin-bottom: 0;
   }
 
   .article-author-top p {
@@ -426,18 +366,6 @@ hr {
 
   h2 { font-size: 1.7rem; }
   h3 { font-size: 1.2rem; }
-
-  .pub { display: block; }
-
-  .pub-thumb {
-    width: 100%;
-    margin: 0 0 0.9em;
-  }
-}
-
-@media only screen and (min-width: 37.5em) and (max-width: 48em) {
-  .article-author-top img.bio-photo { max-width: 84px; }
-  .pub { grid-template-columns: 38% minmax(0, 1fr); }
 }
 
 /* ------------------------------ print ------------------------------------ */
