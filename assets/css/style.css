@@ -17,12 +17,9 @@
   --link:       #1b4a72;
   --link-hover: #0f2f4a;
   --accent:     #12395c;
-  --oral:       #8a4b08;
-  --oral-bg:    #fbf0df;
+  --oral:       #a81550;
+  --accepted:   #a65c00;
   --findings:   #0f6b62;
-  --findings-bg:#e8f5ef;
-  --review:     #5a6673;
-  --review-bg:  #eef1f5;
   --current:    #a8322d;
   --serif: 'LXGW WenKai', Georgia, 'Songti SC', 'STSong', 'SimSun', serif;
 }
@@ -238,7 +235,7 @@ hr {
 .tag--current { color: var(--current); }
 
 /* in-text highlight for venue mentions inside prose */
-.hl { font-weight: 700; color: var(--oral); }
+.hl { font-weight: 700; color: var(--accepted); }
 
 /* ------------------------------ publications ----------------------------- */
 .publication-list {
@@ -292,22 +289,39 @@ hr {
   line-height: 1.55;
 }
 
-/* Compact venue badges precede the title, as on Meng Ding's publications page. */
+/* Small text-only labels: oral/spotlight, regular acceptance, all other venues. */
 .venue {
   display: inline-block;
-  margin-right: 0.35em;
-  padding: 0.04em 0.6em;
-  border-radius: 0.3em;
-  font-size: 0.8em;
+  margin-right: 0.55em;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--findings);
+  font-size: 0.7em;
   font-weight: 700;
-  line-height: 1.7;
+  line-height: 1.4;
   vertical-align: 0.1em;
   white-space: nowrap;
 }
 
-.venue--oral     { color: var(--oral); background: var(--oral-bg); }
-.venue--findings { color: var(--findings); background: var(--findings-bg); }
-.venue--review   { color: var(--review); background: var(--review-bg); }
+.venue--oral,
+.venue--spotlight,
+.news-list .venue--oral,
+.news-list .venue--spotlight { color: var(--oral); }
+
+.venue--accepted,
+.news-list .venue--accepted { color: var(--accepted); }
+
+.venue--findings,
+.venue--arxiv,
+.venue--preprint,
+.venue--review,
+.venue--other,
+.news-list .venue--findings,
+.news-list .venue--arxiv,
+.news-list .venue--preprint,
+.news-list .venue--review,
+.news-list .venue--other { color: var(--findings); }
 
 /* ------------------------------ footer ----------------------------------- */
 .footer-wrap {
@@ -420,6 +434,6 @@ body {
 .article-wrap h3 { margin-top: 1.7em; }
 /* venue names inside a news line: bold plus the accent colour */
 .news-list strong {
-  color: var(--oral);
+  color: var(--accepted);
   font-weight: 700;
 }
